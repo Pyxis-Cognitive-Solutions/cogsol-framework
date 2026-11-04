@@ -1444,6 +1444,8 @@ class Command(BaseCommand):
         _set_if_declared("websearch_location", "web_search_location")
         _set_if_declared("reasoning_effort", "reasoning_effort")
         _set_if_declared("reasoning_summary", "reasoning_summary")
+        _set_if_declared("response_schema", "response_schema")
+        _set_if_declared("conversation_starters", "conversation_starters")
 
         # Not nullable in Cognitive: None means "not configured", keep the remote value.
         _set_if_declared("asynchronous", "async_available", bool, allow_none=False)
@@ -1452,6 +1454,9 @@ class Command(BaseCommand):
             "user_interactions_window", "messages_window_to_generator", int, allow_none=False
         )
         _set_if_declared("websearch_mode", "web_search_mode", allow_none=False)
+        _set_if_declared(
+            "conversation_starters_enabled", "conversation_starters_enabled", bool, allow_none=False
+        )
 
         if _is_declared("token_optimization"):
             payload["strategy_to_optimize_tokens"] = _normalize_config(

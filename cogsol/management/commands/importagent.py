@@ -641,6 +641,12 @@ class Command(BaseCommand):
             _declare("reasoning_effort", assistant.get("reasoning_effort"))
         if assistant.get("reasoning_summary"):
             _declare("reasoning_summary", assistant.get("reasoning_summary"))
+        if assistant.get("response_schema"):
+            _declare("response_schema", assistant.get("response_schema"))
+        if assistant.get("conversation_starters"):
+            _declare("conversation_starters", assistant.get("conversation_starters"))
+        if assistant.get("conversation_starters_enabled"):
+            _declare("conversation_starters_enabled", True)
         if assistant.get("web_search_enabled"):
             _declare("websearch", True)
         if assistant.get("web_search_mode"):
